@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Check, X, FileText, Loader2, Paperclip, CheckCircle2, Clock, XCircle, Circle, ExternalLink, PlugZap, MessageSquareText } from "lucide-react";
+import { AlertTriangle, Check, X, FileText, Loader2, Paperclip, CheckCircle2, Clock, XCircle, Circle, ExternalLink, PlugZap, MessageSquareText } from "lucide-react";
 import { toast } from "sonner";
 
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription } from "@/components/ui/sheet";
@@ -245,6 +245,19 @@ export function ExpenseDetailDrawer({
           </div>
         ) : null}
 
+        {Array.isArray(expense.Flags) && expense.Flags.length ? (
+          <div className="mt-4 rounded-lg border border-warning/40 bg-warning/5 p-3">
+            <p className="flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-wider text-warning">
+              <AlertTriangle className="h-3 w-3" /> Worth checking
+            </p>
+            <ul className="mt-1 space-y-1 text-xs leading-relaxed">
+              {expense.Flags.map((flag, i) => (
+                <li key={i}>{flag}</li>
+              ))}
+            </ul>
+          </div>
+        ) : null}
+
         <StatusTimeline expense={expense} />
 
         {showSapPayment ? (
@@ -289,7 +302,7 @@ export function ExpenseDetailDrawer({
                 return (
                   <li key={inv.EMSUniqueId} className="flex items-start justify-between gap-3 rounded-lg border border-border/60 bg-background/40 p-3 text-xs">
                     <div className="min-w-0">
-                      <p className="truncate font-medium">{inv.VendorName ?? "Vendor"}</p>
+                      <p className="truncate font-medium">{inv.VendorName || "Vendor"}</p>
                       <p className="truncate text-[11px] text-muted-foreground">
                         {billNo} · {category}
                       </p>

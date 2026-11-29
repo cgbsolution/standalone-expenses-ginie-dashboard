@@ -1,18 +1,18 @@
 "use client";
 
 import { PageHeader } from "@/components/shared/page-header";
-import { GenieChat } from "@/components/expenses/genie-chat";
+import { SubmitExpense } from "@/components/expenses/submit-expense";
 
 // Admins are also employees with their own claims, but the middleware keeps
-// them out of /employee/*, so they get the same chat here.
-export default function AdminSubmitExpensePage() {
+// them out of /employee/*, so they file them here.
+export default function AdminSubmitExpensePage({ params }: { params: { slug: string } }) {
   return (
     <>
       <PageHeader
         title="Submit expense"
-        description="Submit your own expense. Upload a receipt or describe it, same as the mobile app"
+        description="File your own expenses: fill in a form, upload many bills from Excel, or let Genie read your receipt"
       />
-      <GenieChat />
+      <SubmitExpense myExpensesHref={`/t/${params.slug}/admin/expenses`} />
     </>
   );
 }

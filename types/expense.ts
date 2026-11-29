@@ -77,6 +77,12 @@ export interface MasterExpense {
     RejectedAt: string;
     RejectedBy: string;
   };
+  /** Typed in by the submitter rather than read from a receipt by the bot. */
+  ManualEntry?: boolean;
+  /** "ExpenseBot" | "Dashboard" | "DashboardBulk". */
+  submission_source?: string;
+  /** Things the approver should know, noted when it was filed (possible duplicate, over the limit). */
+  Flags?: string[];
   _ts?: number;
 }
 
