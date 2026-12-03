@@ -38,7 +38,7 @@ import { useBillDrafts, useLeaveGuard } from "@/lib/expense-intake/use-bill-draf
 import { useIntakeOptions } from "@/lib/hooks/use-expense-intake";
 import { formatCurrency } from "@/lib/format";
 import { cn } from "@/lib/utils";
-import { CategorySelect, Field, TextArea, invalidRing } from "./fields";
+import { CategorySelect, Field, TextArea, categoryHint, invalidRing } from "./fields";
 import { ReceiptField } from "./receipt-field";
 import { ReviewDialog, type ReviewWarning } from "./review-dialog";
 
@@ -405,7 +405,7 @@ function BillCard({
             className={cn(err("date") && invalidRing)}
           />
         </Field>
-        <Field label="Category" htmlFor={id("category")} error={err("category")}>
+        <Field label="Category" htmlFor={id("category")} error={err("category")} hint={categoryHint(category)}>
           <CategorySelect
             id={id("category")}
             value={bill.category}

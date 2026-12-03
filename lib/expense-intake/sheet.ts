@@ -198,6 +198,10 @@ export function matchCategory(raw: string, categories: IntakeCategory[]): string
   if (!text) return "";
   const exact = findCategory(categories, text);
   if (exact) return exact.name;
+  // The chatbot's own synonyms: "Local bill", "water bill", "misc" → Other.
+  const lower = text.toLowerCase().replace(/\s+/g, " ");
+  const alias = categories.find((c) => c.aliases?.includes(lower));
+  if (alias) return alias.name;
   const norm = text.toUpperCase().replace(/[^A-Z0-9]/g, "");
   if (norm.length >= 3) {
     const near = categories.filter((c) => c.normalized.includes(norm) || norm.includes(c.normalized));
@@ -387,8 +391,13 @@ export async function downloadExpenseTemplate(categories: IntakeCategory[], maxR
   header.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FF087AA7" } };
   header.alignment = { vertical: "middle" };
   header.height = 24;
+  const catchAll = categories.find((c) => c.manualEntry);
   TEMPLATE_COLUMNS.forEach((c, i) => {
-    if (c.note) ws.getCell(1, i + 1).note = c.note;
+    const note =
+      c.key === "category" && catchAll
+        ? `${c.note} Any other local bill (water, electricity, courier…) goes under ${catchAll.name}.`
+        : c.note;
+    if (note) ws.getCell(1, i + 1).note = note;
   });
 
   const lists = wb.addWorksheet("Lists", { state: "hidden" });
@@ -457,7 +466,13 @@ export async function downloadExpenseTemplate(categories: IntakeCategory[], maxR
     [`Up to ${maxRows} rows can be uploaded at once.`, "p"],
     ["", "p"],
     ["Categories in your workspace", "h"],
-    ...categories.map((c) => [`• ${c.name}${c.requiresBill ? " (receipt required)" : ""}`, "p"] as [string, "p"]),
+    ...categories.map(
+      (c) =>
+        [
+          `• ${c.name}${c.manualEntry ? " — any other local bill: water, electricity, courier, stationery, repairs" : ""}${c.requiresBill ? " (receipt required)" : ""}`,
+          "p",
+        ] as [string, "p"],
+    ),
   ];
   lines.forEach(([text, kind], i) => {
     const cell = help.getCell(i + 1, 1);

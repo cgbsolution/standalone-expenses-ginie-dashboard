@@ -12,6 +12,10 @@ export interface IntakeCategory {
   normalized: string;
   requiresBill: boolean;
   glCode: string;
+  /** The catch-all for any other local bill (water, electricity, courier…): "Other" in the chatbot. */
+  manualEntry?: boolean;
+  /** Other words for it, lower-case ("local bill", "water bill"): the chatbot's synonyms. */
+  aliases?: string[];
 }
 
 export interface IntakeOptions {

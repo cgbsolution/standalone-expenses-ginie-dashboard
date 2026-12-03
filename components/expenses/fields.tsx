@@ -81,9 +81,21 @@ export function CategorySelect({
       {unknown ? <option value={unknown}>{unknown} (not a category)</option> : null}
       {categories.map((c) => (
         <option key={c.name} value={c.name}>
-          {c.name}
+          {categoryLabel(c, compact)}
         </option>
       ))}
     </select>
   );
+}
+
+/** What a category is called in a list: the catch-all says what it catches. */
+export function categoryLabel(category: IntakeCategory, compact?: boolean): string {
+  if (!category.manualEntry) return category.name;
+  return compact ? `${category.name} (local bill)` : `${category.name} — any other local bill (water, electricity, courier…)`;
+}
+
+/** The line under the category field: what the catch-all is for. */
+export function categoryHint(category: IntakeCategory | undefined): string | undefined {
+  if (!category?.manualEntry) return undefined;
+  return "For a bill with no category of its own: water, electricity, courier, stationery, repairs. Attach a photo of the bill if you have one.";
 }
